@@ -65,8 +65,11 @@ public class SessionListScreen extends FishingStatsTabScreen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        // MC 26.4: extractRenderState has no mouse parameters any more; the extractor carries them
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         Font font = this.font;
         int lineHeight = font.lineHeight + 4;

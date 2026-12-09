@@ -20,12 +20,25 @@ A client-side Minecraft mod for Fabric and NeoForge that automatically tracks an
 
 ## Compatibility
 
-| Branch | Minecraft | Loaders | Java |
-|--------|-----------|---------|------|
-| `mc26.2` | 26.2 | Fabric 0.19.2+ / NeoForge 26.2+ | 25+ |
-| `mc26.1` | 26.1 - 26.1.2 | Fabric 0.18.4+ / NeoForge 26.1.2 | 25+ |
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
 
-Both a Fabric and a NeoForge jar are built from one codebase. On Fabric, **Fabric API** is required and **ModMenu** + **YACL** are recommended for the in-game config screen; on NeoForge, **YACL** is optional and the config screen opens from the mod list.
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+| 1.21.9 – 1.21.11 | ✅ | ✅ | 21+ |
+| 1.21.6 – 1.21.8 | ✅ | ✅ | 21+ |
+| 1.21 – 1.21.5 | ✅ | ✅ | 21+ |
+
+¹ Requires NeoForge 26.4.0.0-beta or newer.
+
+- **Fabric API** – required on Fabric
+- **Architectury API** – required on Minecraft 1.21.x (both loaders), not needed on 26.x
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
 
 ## Download
 

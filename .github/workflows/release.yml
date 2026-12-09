@@ -86,6 +86,43 @@ jobs:
           name: build-artifacts-${{ needs.build.outputs.mod_version }}
           path: artifacts/
 
+      # nightly-release skips missing files silently (green run, empty release).
+      # Fail here if any expected JAR is missing or anything unexpected would be uploaded.
+      - name: Verify release JARs
+        run: |
+          MOD_ID=fishingstats
+          VERSION="${{ needs.build.outputs.mod_version }}"
+          RANGE="${{ needs.build.outputs.minecraft_range }}"
+          RANGE_NEO="${{ needs.build.outputs.minecraft_range_neoforge }}"
+          if [ -z "$VERSION" ] || [ -z "$RANGE" ] || [ -z "$RANGE_NEO" ]; then
+            echo "::error::Version information missing (mod=$VERSION, range=$RANGE, range_neoforge=$RANGE_NEO)"
+            exit 1
+          fi
+          EXPECTED=(
+            "artifacts/fabric/build/libs/${MOD_ID}-fabric-${VERSION}+mc${RANGE}.jar"
+            "artifacts/fabric/build/libs/${MOD_ID}-fabric-${VERSION}+mc${RANGE}-sources.jar"
+            "artifacts/neoforge/build/libs/${MOD_ID}-neoforge-${VERSION}+mc${RANGE_NEO}.jar"
+            "artifacts/neoforge/build/libs/${MOD_ID}-neoforge-${VERSION}+mc${RANGE_NEO}-sources.jar"
+          )
+          FAIL=0
+          for f in "${EXPECTED[@]}"; do
+            if [ -s "$f" ]; then
+              echo "OK       $f"
+            else
+              echo "::error::Expected release JAR missing or empty: $f"
+              FAIL=1
+            fi
+          done
+          # Exactly these files must match the upload patterns below
+          shopt -s nullglob
+          for f in artifacts/fabric/build/libs/${MOD_ID}-*.jar artifacts/neoforge/build/libs/${MOD_ID}-*.jar; do
+            case " ${EXPECTED[*]} " in
+              *" $f "*) ;;
+              *) echo "::error::Unexpected file would be uploaded: $f"; FAIL=1 ;;
+            esac
+          done
+          exit $FAIL
+
       - name: Extract changelog for version
         id: changelog
         run: |
@@ -93,8 +130,8 @@ jobs:
           CHANGELOG=$(awk "/## \[$VERSION\]/{flag=1; next} /## \[.*\]/{flag=0} flag" CHANGELOG.md | sed '/^$/d')
 
           if [ -z "$CHANGELOG" ]; then
-            echo "Warning: No CHANGELOG entry found for version $VERSION"
-            CHANGELOG="No changelog entry available for this version."
+            echo "::error::No CHANGELOG.md entry found for version $VERSION"
+            exit 1
           fi
 
           {

@@ -10,7 +10,10 @@ displayName = "FishingStats"
 displayURL = "https://modrinth.com/mod/fishingstats"
 description = '''Tracks fishing sessions: casts, catches by category, time-to-bite, treasure rates and rare finds - with session history, statistics and a live HUD.'''
 authors = "Dennis_thegamer"
+# logoFile for NeoForge 26.1-26.2; iconFile (26.3+) silences the deprecation warning,
+# which on 26.4.0.0-beta opens a warning screen that crashes during narration.
 logoFile = "assets/fishingstats/icon.png"
+iconFile = "assets/fishingstats/icon.png"
 
 [[mixins]]
 config = "fishingstats.mixins.json"
@@ -18,14 +21,15 @@ config = "fishingstats.mixins.json"
 [[dependencies.fishingstats]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.0-beta,)"
+# "[26.4,)" would not match the beta: 26.4.0.0-beta sorts below 26.4
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.fishingstats]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 

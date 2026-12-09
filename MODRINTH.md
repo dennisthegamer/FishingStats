@@ -47,7 +47,7 @@ Configure everything in-game via the YACL config screen (opened through ModMenu 
 - Session persistence on/off
 
 **HUD**
-- Position: top-left, top-right, bottom-left, bottom-right
+- Position: anywhere on screen via the drag editor, with saveable presets
 - Opacity: 0-100%
 - Scale: 50-150%
 - Visibility: always visible or only while fishing
@@ -56,17 +56,33 @@ Config is saved to `config/fishingstats.json`, session data to `config/fishingst
 
 ## Requirements
 
-- **Minecraft:** 26.2
-- **Loader:** Fabric (Fabric Loader 0.19.2 or higher) or NeoForge (26.2 or higher)
-- **Fabric API:** Required on Fabric
-- **Java:** 25 or higher
-- **ModMenu + YACL:** Recommended on Fabric (YACL is optional on NeoForge, only needed to open the config screen)
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
+
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+| 1.21.9 – 1.21.11 | ✅ | ✅ | 21+ |
+| 1.21.6 – 1.21.8 | ✅ | ✅ | 21+ |
+| 1.21 – 1.21.5 | ✅ | ✅ | 21+ |
+
+¹ Requires NeoForge 26.4.0.0-beta or newer.
+
+- **Fabric API** – required on Fabric
+- **Architectury API** – required on Minecraft 1.21.x (both loaders), not needed on 26.x
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
 
 ## Installation
 
 **Fabric:** Install Fabric Loader + Fabric API, then drop the `fishingstats-fabric-...` jar into your `mods` folder. ModMenu and YACL are recommended for the config screen.
 
 **NeoForge:** Install the NeoForge loader, then drop the `fishingstats-neoforge-...` jar into your `mods` folder. YACL is optional if you want the in-game config screen.
+
+On Minecraft 1.21 - 1.21.11, also install **Architectury API** (both loaders).
 
 ## Perfect For
 
